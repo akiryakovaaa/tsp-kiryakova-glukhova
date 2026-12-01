@@ -1,13 +1,6 @@
 import pickle  # python-словарь -> байты
 import pika  # протокол AMQP и общение с RabbitMQ
-from broker.config import (
-    RABBITMQ_HOST,
-    RABBITMQ_PORT,
-    RABBITMQ_QUEUE,
-    RABBITMQ_USER,
-    RABBITMQ_PASSWORD
-)
-
+from broker.config import RABBITMQ_HOST, RABBITMQ_PORT, RABBITMQ_QUEUE, RABBITMQ_USER, RABBITMQ_PASSWORD
 
 # отправляем сериализованное Python-событие в очередь RabbitMQ
 def publish_event(event_type: str, payload: dict):
