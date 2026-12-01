@@ -4,13 +4,16 @@ FROM python:3.13-slim
 # рабочая директория внутри контейнера
 WORKDIR /app
 
-# сначала зависимости (кэшируются)
+# файл зависимостей (кэширование установки библиотек)
 COPY requirements.txt .
-RUN pip install --no-cache-dir \
-    -r requirements.txt
 
-# затем код приложения
-COPY . .
+# установка зависимостей
+RUN pip install --no-cache-dir -r requirements.txt
+
+# исходный код для gRPC-сервиса
+COPY database.py crud.py models.py schemas.py ./
+COPY protos/ ./protos/
+COPY grpc_service/__init__.py grpc_service/server.py ./grpc_service/
 
 # документируем порт gRPC-сервера
 EXPOSE 50051

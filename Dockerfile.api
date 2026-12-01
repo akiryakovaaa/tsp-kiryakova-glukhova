@@ -4,13 +4,18 @@ FROM python:3.13-slim
 # рабочая директория внутри контейнера
 WORKDIR /app
 
-# сначала зависимости (кэшируются)
+# файл зависимостей (кэширование установки библиотек)
 COPY requirements.txt .
-RUN pip install --no-cache-dir \
-    -r requirements.txt
 
-# затем код приложения
-COPY . .
+# установка зависимостей
+RUN pip install --no-cache-dir -r requirements.txt
+
+# исходный код для API-сервиса
+COPY main.py crud.py database.py models.py schemas.py seed.py ./
+COPY routers/ ./routers/
+COPY broker/ ./broker/
+COPY protos/ ./protos/
+COPY grpc_service/__init__.py grpc_service/client.py ./grpc_service/
 
 # документируем порт приложения
 EXPOSE 8000

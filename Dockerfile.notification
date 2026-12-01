@@ -4,13 +4,15 @@ FROM python:3.13-slim
 # рабочая директория внутри контейнера
 WORKDIR /app
 
-# сначала зависимости (кэшируются)
+# файл зависимостей (кэширование установки библиотек)
 COPY requirements.txt .
-RUN pip install --no-cache-dir \
-    -r requirements.txt
 
-# затем код приложения
-COPY . .
+# установка зависимостей
+RUN pip install --no-cache-dir -r requirements.txt
+
+# исходный код для сервиса уведомлений
+COPY notification_service/ ./notification_service/
+COPY broker/__init__.py broker/config.py ./broker/
 
 # документируем порт WebSocket-сервера
 EXPOSE 8001
