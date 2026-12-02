@@ -14,7 +14,7 @@ services:
       # том для постоянного хранения данных БД
       - postgres_data:/var/lib/postgresql/data
     networks:
-      - app-network
+      - backend-network
     healthcheck:
       # проверка готовности БД
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
@@ -31,7 +31,7 @@ services:
     ports:
       - "127.0.0.1:15672:15672"
     networks:
-      - app-network
+      - notification-network
     healthcheck:
       # проверка готовности портов брокера сообщений
       test: [ "CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity" ]
@@ -51,7 +51,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg2://${DB_USERNAME:-anna}:${DB_PASSWORD}@db:5432/${DB_NAME:-Culinary_news_portal}
     networks:
-      - app-network
+      - backend-network
 
   # основной сервис REST API
   api-service:
@@ -76,9 +76,10 @@ services:
       RABBITMQ_USER: ${RABBITMQ_USER:-app}
       RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
     ports:
-      - "8000:8000"
+      - "8009:8000"
     networks:
-      - app-network
+      - backend-network
+      - notification-network
 
   # сервис отправки уведомлений через WebSocket
   notification-service:
@@ -98,7 +99,7 @@ services:
     ports:
       - "8001:8001"
     networks:
-      - app-network
+      - notification-network
 
 # именованный том для хранения данных
 volumes:
@@ -106,5 +107,8 @@ volumes:
 
 # общая сеть для взаимодействия контейнеров
 networks:
-  app-network:
+  backend-network:
+    driver: bridge
+
+  notification-network:
     driver: bridge

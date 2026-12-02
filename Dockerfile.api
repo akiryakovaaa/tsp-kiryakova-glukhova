@@ -5,10 +5,10 @@ FROM python:3.13-slim
 WORKDIR /app
 
 # файл зависимостей (кэширование установки библиотек)
-COPY requirements.txt .
+COPY requirements.api.txt .
 
 # установка зависимостей
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.api.txt
 
 # исходный код для API-сервиса
 COPY main.py crud.py database.py models.py schemas.py seed.py ./

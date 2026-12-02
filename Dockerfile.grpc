@@ -5,10 +5,10 @@ FROM python:3.13-slim
 WORKDIR /app
 
 # файл зависимостей (кэширование установки библиотек)
-COPY requirements.txt .
+COPY requirements.grpc.txt .
 
 # установка зависимостей
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.grpc.txt
 
 # исходный код для gRPC-сервиса
 COPY database.py crud.py models.py schemas.py ./
@@ -19,4 +19,4 @@ COPY grpc_service/__init__.py grpc_service/server.py ./grpc_service/
 EXPOSE 50051
 
 # команда, которая выполняется при запуске контейнера
-CMD ["python", "-m", "grpc_service.server"]
+CMD ["python", "-u", "-m", "grpc_service.server"]

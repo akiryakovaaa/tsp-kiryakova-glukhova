@@ -5,10 +5,10 @@ FROM python:3.13-slim
 WORKDIR /app
 
 # файл зависимостей (кэширование установки библиотек)
-COPY requirements.txt .
+COPY requirements.notification.txt .
 
 # установка зависимостей
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.notification.txt
 
 # исходный код для сервиса уведомлений
 COPY notification_service/ ./notification_service/
