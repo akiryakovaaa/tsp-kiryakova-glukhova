@@ -1,0 +1,14 @@
+# работа с базой данных PostgreSQL
+SQLAlchemy==2.0.54
+psycopg2-binary==2.9.13
+
+# валидация данных
+pydantic==2.14.1
+email-validator==2.3.0
+
+# gRPC Service
+grpcio==1.85.1
+protobuf==7.36.2
+
+# работа с переменными окружения
+python-dotenv==1.2.4
